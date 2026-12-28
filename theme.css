@@ -1,0 +1,21 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #1c1c1e);
+  --tint: light-dark(#f4f4f5, #29292c);
+  --text: light-dark(#1b1b1d, #f1f1f3);
+  --muted: light-dark(#66666b, #a0a0a6);
+  --line: light-dark(#e3e3e6, #3a3a3e);
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.4 system-ui, sans-serif;
+}
+
+.muted { color: var(--muted); }
+input[type="checkbox"] { accent-color: var(--text); }
+:is(button, input):focus-visible, .button:focus-within { outline: 2px solid var(--text); outline-offset: 2px; }

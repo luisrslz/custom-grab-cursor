@@ -1,0 +1,6 @@
+# Personal cursor files, not redistributable
+/private/
+
+*.zip
+*.xpi
+/web-ext-artifacts/

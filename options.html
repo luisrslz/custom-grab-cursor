@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Custom Grab Cursor options</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <nav>
+    <h1>Your cursors</h1>
+    <div id="list"></div>
+    <button type="button" id="new">New cursor</button>
+    <label class="button">Import file<input type="file" id="importFile" accept=".json,application/json"></label>
+    <button type="button" id="exportAll" hidden>Export all</button>
+
+    <h2>Built-in cursors</h2>
+    <div id="builtins"></div>
+
+    <h2>Ignored sites</h2>
+    <ul id="sites"></ul>
+    <form id="addSite">
+      <input type="text" id="siteInput" placeholder="example.com" aria-label="Site to ignore" autocapitalize="off" spellcheck="false">
+      <button>Add</button>
+    </form>
+  </nav>
+
+  <form id="editor">
+    <p id="message" role="status" hidden></p>
+
+    <div class="top">
+      <input type="text" id="name" maxlength="40" placeholder="Name your cursor" aria-label="Name">
+      <button type="button" id="export" hidden>Export</button>
+      <button type="button" id="delete" hidden>Delete</button>
+    </div>
+
+    <div class="hands">
+      <fieldset data-state="open">
+        <legend>Open hand</legend>
+        <div class="canvas"></div>
+        <div class="bar">
+          <label class="button">Choose image<input type="file" accept=".svg,.png,.webp,.gif,.cur"></label>
+          <div class="point" hidden>Click point <input type="number" step="any" aria-label="X"><input type="number" step="any" aria-label="Y"></div>
+        </div>
+      </fieldset>
+      <fieldset data-state="closed">
+        <legend>Closed hand</legend>
+        <div class="canvas"></div>
+        <div class="bar">
+          <label class="button">Choose image<input type="file" accept=".svg,.png,.webp,.gif,.cur"></label>
+          <div class="point" hidden>Click point <input type="number" step="any" aria-label="X"><input type="number" step="any" aria-label="Y"></div>
+        </div>
+      </fieldset>
+    </div>
+    <p class="muted">Use SVG, PNG, WebP, GIF or CUR files. Click on a hand to set its click point.</p>
+
+    <div class="bottom">
+      <label>Image size at 100% <input type="number" id="nativeSize" min="8" max="128" value="32" required> px</label>
+      <div id="try" hidden>Hover and drag here to try it</div>
+      <button type="submit" id="save" disabled>Save and use</button>
+    </div>
+  </form>
+
+  <script src="cursors.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

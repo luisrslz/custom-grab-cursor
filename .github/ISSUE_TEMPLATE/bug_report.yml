@@ -1,0 +1,45 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens?
+      description: Also say what you expected instead. Screenshots help, but most tools leave out the cursor.
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Website
+      description: Leave empty if it happens everywhere.
+      placeholder: https://example.com
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the site
+        2. Hover over the map
+        3. Start dragging
+  - type: input
+    id: extension
+    attributes:
+      label: Extension version
+      description: Shown in about:addons.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Firefox version and operating system
+      placeholder: Firefox 142, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: cursor
+    attributes:
+      label: Cursor file
+      description: If it's about a cursor you imported, attach the file as a .zip.

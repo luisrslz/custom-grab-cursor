@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Custom Grab Cursor</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Custom Grab Cursor</h1>
+    <button type="button" id="options">Options</button>
+    <input type="checkbox" class="switch" id="enabled" aria-label="Replace cursors">
+  </header>
+
+  <main id="main">
+    <div id="field"><div id="hand"></div></div>
+
+    <div class="row"><h2>Cursor</h2><span id="setName" class="muted"></span></div>
+    <div id="sets" role="radiogroup" aria-label="Cursor">
+      <button type="button" id="manage" aria-label="Add cursor" title="Add cursor">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg>
+      </button>
+    </div>
+
+    <div class="row"><h2><label for="size">Size</label></h2><output id="sizeText" class="muted" for="size"></output></div>
+    <input type="range" id="size" min="50" max="300" step="5">
+    <div class="scale"><button type="button" id="native">Native</button></div>
+    <p id="edgeHint" class="muted" hidden>Firefox shows the normal cursor near the window edge at this size.</p>
+
+    <div class="options">
+      <label id="ignoreRow" hidden><input type="checkbox" id="ignore"> <span>Ignore this site<br><span id="site" class="muted"></span></span></label>
+      <label><input type="checkbox" id="shadow"> Shadow</label>
+      <label><input type="checkbox" id="draggables"> <span>Also where sites show no grab cursor<br><span class="muted">For example on lichess</span></span></label>
+    </div>
+  </main>
+
+  <script src="cursors.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
